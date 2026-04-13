@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\tikzstyle{process} = [rectangle, rounded corners=3pt, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=blue!10]
+\tikzstyle{decision} = [diamond, aspect=2, draw=black, fill=orange!20, text centered, inner sep=1pt]
+\tikzstyle{arrow} = [thick, ->, >=stealth]
+
+\begin{document}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=1.5cm and 2cm]
+
+% Nodes
+\node (input) [process] {Input RGB Frame};
+\node (orb) [process, below=of input] {ORB Feature Detection};
+\node (match) [process, below=of orb] {Feature Matching};
+\node (decision) [decision, below=of match, yshift=-0.2cm] {Are inliers above threshold?};
+\node (pose) [process, right=3.5cm of decision] {Estimate Pose (E, R, t)};
+\node (update) [process, below=of pose] {Update Trajectory};
+\node (discard) [process, below=of decision] {Discard Frame};
+
+% Arrows
+\draw [arrow] (input) -- (orb);
+\draw [arrow] (orb) -- (match);
+\draw [arrow] (match) -- (decision);
+\draw [arrow] (decision.east) -- node[above] {Yes} (pose.west);
+\draw [arrow] (pose) -- (update);
+\draw [arrow] (decision) -- node[left] {No} (discard);
+
+\end{tikzpicture}
+\caption{SLAM Pipeline Flowchart showing image input, ORB detection, feature matching, inlier check, pose estimation, and trajectory update.}
+\end{figure}
+
+\end{document}
